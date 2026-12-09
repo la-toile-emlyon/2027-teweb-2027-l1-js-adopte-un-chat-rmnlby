@@ -4,18 +4,30 @@ const adoptedCount = document.querySelector("#adopted-count");
 
 
 const cats = [
-  { name: "Billy", age: 3, isAdopted: false,
-    picture: "https://placecats.com/300/300" },
-  { name: "Lucky", age: 1, isAdopted: false,
-    picture: "https://placecats.com/300/301" },
-  { name: "Symba", age: 4, isAdopted: false,
-    picture: "https://placecats.com/300/302" },
-  { name: "Léo", age: 2, isAdopted: false,
-    picture: "https://placecats.com/300/303" },
-  { name: "Milo", age: 1, isAdopted: false,
-    picture: "https://placecats.com/300/304" },
-  { name: "Charly", age: 6, isAdopted: false,
-    picture: "https://placecats.com/300/305" },
+  {
+    name: "Billy", age: 3, isAdopted: false,
+    picture: "https://placecats.com/300/300"
+  },
+  {
+    name: "Lucky", age: 1, isAdopted: false,
+    picture: "https://placecats.com/300/301"
+  },
+  {
+    name: "Symba", age: 4, isAdopted: false,
+    picture: "https://placecats.com/300/302"
+  },
+  {
+    name: "Léo", age: 2, isAdopted: false,
+    picture: "https://placecats.com/300/303"
+  },
+  {
+    name: "Milo", age: 1, isAdopted: false,
+    picture: "https://placecats.com/300/304"
+  },
+  {
+    name: "Charly", age: 6, isAdopted: false,
+    picture: "https://placecats.com/300/305"
+  },
 ];
 
 // Écris ton code sous cette ligne
@@ -32,7 +44,7 @@ console.log(cardsContainer);
 
 updateAdoptedCount();
 
-function createCard(cat){
+function createCard(cat) {
   const card = document.createElement("figure");
   card.classList.add("card");
 
@@ -67,8 +79,9 @@ function createCard(cat){
     card.classList.add(".adopted");
     cardButton.textContent = "Adopté ✓";
     cardButton.disabled = true;
+    updateAdoptedCount();
   })
-  
+
   return card;
 }
 
@@ -81,19 +94,15 @@ cats.forEach((cat) => {
   cardsContainer.appendChild(cat);
 });
 
-updateAdoptedCount();
+
 
 console.log("---Etape 8---");
 
-function updateAdoptedCount(){
-  const adoptedCats = cats.filter((cat) => cat.isAdopted);
-  adoptedCount.textContent = `${adoptedCats.length} `;
-  
+function updateAdoptedCount() {
+  let adoptedCats = cats.filter((cat) => cat.isAdopted);
+  adoptedCount.textContent = adoptedCats.length > 1 ? `${adoptedCats.length} chats adoptés` : `${adoptedCats.length} chat adopté`;
 }
 
-
-
-
-
+console.log("---Etape 9---");
 
 
