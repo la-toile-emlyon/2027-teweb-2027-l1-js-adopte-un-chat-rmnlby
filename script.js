@@ -1,3 +1,8 @@
+const cardsContainer = document.querySelector(".cards");
+const adoptedCount = document.querySelector("#adopted-count");
+
+
+
 const cats = [
   { name: "Billy", age: 3, isAdopted: false,
     picture: "https://placecats.com/300/300" },
@@ -14,3 +19,81 @@ const cats = [
 ];
 
 // Écris ton code sous cette ligne
+
+
+console.log("---Etape 1---");
+
+console.log(`${cats.length} chats à adopter`);
+
+console.log("---Etape 2,3,4,5,7---");
+
+console.log(adoptedCount);
+console.log(cardsContainer);
+
+updateAdoptedCount();
+
+function createCard(cat){
+  const card = document.createElement("figure");
+  card.classList.add("card");
+
+  const cardImg = document.createElement("img");
+  cardImg.classList.add("card-img");
+  cardImg.src = cat.picture;
+  cardImg.alt = cat.name;
+  card.appendChild(cardImg);
+
+  const cardBody = document.createElement("figcaption");
+  cardBody.classList.add("card-body");
+  card.appendChild(cardBody);
+
+  const cardTitle = document.createElement("h2");
+  cardTitle.classList.add("card-title");
+  cardTitle.textContent = cat.name;
+  cardBody.appendChild(cardTitle);
+
+  const cardAge = document.createElement("p");
+  cardAge.classList.add("card-age");
+  const unit = cat.age > 1 ? "ans" : "an";
+  cardAge.textContent = `${cat.age} ${unit}`;
+  cardBody.appendChild(cardAge);
+
+  const cardButton = document.createElement("button");
+  cardButton.classList.add("card-button");
+  cardButton.textContent = "Adopter";
+  cardBody.appendChild(cardButton);
+
+  cardButton.addEventListener("click", () => {
+    cat.isAdopted = true;
+    card.classList.add(".adopted");
+    cardButton.textContent = "Adopté ✓";
+    cardButton.disabled = true;
+  })
+  
+  return card;
+}
+
+
+
+console.log("---Etape 6---");
+
+cats.forEach((cat) => {
+  cat = createCard(cat);
+  cardsContainer.appendChild(cat);
+});
+
+updateAdoptedCount();
+
+console.log("---Etape 8---");
+
+function updateAdoptedCount(){
+  const adoptedCats = cats.filter((cat) => cat.isAdopted);
+  adoptedCount.textContent = `${adoptedCats.length} `;
+  
+}
+
+
+
+
+
+
+
