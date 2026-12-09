@@ -76,11 +76,13 @@ function createCard(cat) {
 
   cardButton.addEventListener("click", () => {
     cat.isAdopted = true;
-    card.classList.add(".adopted");
-    cardButton.textContent = "Adopté ✓";
-    cardButton.disabled = true;
+    markAsAdopted(card, cardButton);
     updateAdoptedCount();
   })
+
+  if(cat.isAdopted === true){
+    markAsAdopted(card, cardButton);
+  } 
 
   return card;
 }
@@ -89,11 +91,12 @@ function createCard(cat) {
 
 console.log("---Etape 6---");
 
-cats.forEach((cat) => {
-  cat = createCard(cat);
-  cardsContainer.appendChild(cat);
-});
+// cats.forEach((cat) => {
+//   cat = createCard(cat);
+//   cardsContainer.appendChild(cat);
+// });
 
+renderCards(cats);
 
 
 console.log("---Etape 8---");
@@ -105,4 +108,39 @@ function updateAdoptedCount() {
 
 console.log("---Etape 9---");
 
+function markAsAdopted(card, cardButton){
+  card.classList.add(".adopted");
+  cardButton.textContent = "Adopté ✓";
+  cardButton.disabled = true;
+
+}
+
+console.log("---Etape 10---");
+
+function renderCards(catList){
+  cardsContainer.textContent = "";
+  catList.forEach((cat) => {
+  cat = createCard(cat);
+  cardsContainer.appendChild(cat);
+});
+}
+
+
+const filterAll = document.querySelector("#filter-all");
+filterAll.addEventListener("click", () => {
+  renderCards(cats);
+})
+
+const filterKittens = document.querySelector("#filter-kittens");
+filterAll.addEventListener("click", () => {
+  renderCards(cats.filter((cat) => cat.age < 2));
+})
+
+const filterAvailable = document.querySelector("#filter-available");
+filterAll.addEventListener("click", () => {
+  renderCards(cats.filter((cat) => !cat.isAdopted === true));
+})
+
+
+// function setActiveFilter()
 
