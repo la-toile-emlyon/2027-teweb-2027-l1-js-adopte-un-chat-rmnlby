@@ -109,10 +109,9 @@ function updateAdoptedCount() {
 console.log("---Etape 9---");
 
 function markAsAdopted(card, cardButton){
-  card.classList.add(".adopted");
+  card.classList.add("adopted");
   cardButton.textContent = "Adopté ✓";
   cardButton.disabled = true;
-
 }
 
 console.log("---Etape 10---");
@@ -129,26 +128,26 @@ function renderCards(catList){
 const filterAll = document.querySelector("#filter-all");
 filterAll.addEventListener("click", () => {
   renderCards(cats);
-  setActiveFilter();
+  setActiveFilter(filterAll);
 })
 
 const filterKittens = document.querySelector("#filter-kittens");
-filterAll.addEventListener("click", () => {
+filterKittens.addEventListener("click", () => {
   renderCards(cats.filter((cat) => cat.age < 2));
-  setActiveFilter();
+  setActiveFilter(filterKittens);
 })
 
 const filterAvailable = document.querySelector("#filter-available");
-filterAll.addEventListener("click", () => {
+filterAvailable.addEventListener("click", () => {
  renderCards(cats.filter((cat) => !cat.isAdopted === true));
- setActiveFilter();
+ setActiveFilter(filterAvailable);
 })
 
 
 function setActiveFilter(clickedButton) {
-  allFilters = document.querySelectorAll(".filter-button");
-  allFilter.forEach((item) => {
-  item.classList.remove("active");
+  const allFilters = document.querySelectorAll(".filter-button");
+  allFilters.forEach((filter) => {
+  filter.classList.remove("active");
   clickedButton.classList.add("active");
   })
 }
