@@ -129,18 +129,27 @@ function renderCards(catList){
 const filterAll = document.querySelector("#filter-all");
 filterAll.addEventListener("click", () => {
   renderCards(cats);
+  setActiveFilter();
 })
 
 const filterKittens = document.querySelector("#filter-kittens");
 filterAll.addEventListener("click", () => {
   renderCards(cats.filter((cat) => cat.age < 2));
+  setActiveFilter();
 })
 
 const filterAvailable = document.querySelector("#filter-available");
 filterAll.addEventListener("click", () => {
-  renderCards(cats.filter((cat) => !cat.isAdopted === true));
+ renderCards(cats.filter((cat) => !cat.isAdopted === true));
+ setActiveFilter();
 })
 
 
-// function setActiveFilter()
+function setActiveFilter(clickedButton) {
+  allFilters = document.querySelectorAll(".filter-button");
+  allFilter.forEach((item) => {
+  item.classList.remove("active");
+  clickedButton.classList.add("active");
+  })
+}
 
